@@ -1,5 +1,5 @@
 import swaggerJSDoc from "swagger-jsdoc";
-import  SwaggerUI from "swagger-ui-express";
+import  SwaggerUi from "swagger-ui-express";
 import { type Application } from "express";
 
 const options = {
@@ -20,12 +20,12 @@ const options = {
             }
         }
     },
-    apis: ["./src/routes/*.ts"]
+     apis:["./src/routes/*.ts"]  // ← Corregido
 };
 
 const swaggerSpec=swaggerJSDoc(options)
 
 export const swaggerDocs = (app: Application, port: number) => {
-    app.use("/api-docs", SwaggerUI.serve, SwaggerUI.setup(swaggerSpec));
+    app.use("/api-docs", SwaggerUi.serve, SwaggerUi.setup(swaggerSpec));
     console.log(`Documentacion disponible en http://localhost:${port}/api-docs`);
-};
+}; 

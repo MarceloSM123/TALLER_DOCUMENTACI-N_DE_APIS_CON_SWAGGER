@@ -7,8 +7,8 @@ const app=express();
 const PORT=3000;
 
 app.use(cors({
-    origin: 'http://localhost:5173',  // ← El origen de tu frontend
-    credentials: true,                 // ← Permitir credenciales
+    origin: 'http://localhost:5173',  
+    credentials: true,                 
 }));
 app.use(express.json());
 app.use("/auth",authRouter)
