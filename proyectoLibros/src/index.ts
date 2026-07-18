@@ -1,6 +1,7 @@
 import express from "express"
 import cors from "cors"
 import authRouter from "./routes/items.js"
+import { swaggerDocs } from "./swagger.js";
 
 const app=express();
 const PORT=3000;
@@ -13,4 +14,5 @@ app.use(express.json());
 app.use("/auth",authRouter)
 app.listen(PORT,()=>{
     console.log("Servidor levantado en el puerto: ", PORT)
+swaggerDocs(app,PORT);
 })
